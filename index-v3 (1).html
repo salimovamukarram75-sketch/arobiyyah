@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arabiyya — Ta'lim va Mutolaa Kutubxonasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3ede0;
+      --paper: #fbf7ef;
+      --olive: #4b5a3c;
+      --olive-dark: #2f3a25;
+      --ink: #23221d;
+      --muted: #666256;
+      --border: #cfc4ad;
+      --accent: #8c4a32;
+      --ok: #386641;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      line-height: 1.55;
+      padding-bottom: 24px;
+    }
+    header {
+      background: var(--olive-dark);
+      color: #f6f1e6;
+      padding: 16px 20px;
+      border-bottom: 3px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .brand span {
+      font-family: "Amiri", serif;
+      margin-left: 6px;
+      opacity: 0.9;
+    }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      background: rgba(246, 241, 230, 0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .user-pill button {
+      background: transparent;
+      border: 1px solid rgba(246, 241, 230, 0.45);
+      color: #f6f1e6;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav button {
+      background: transparent;
+      color: #f6f1e6;
+      border: 1px solid rgba(246, 241, 230, 0.35);
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    nav button.active, nav button:hover {
+      background: var(--olive);
+      border-color: #f6f1e6;
+    }
+    main {
+      max-width: 1020px;
+      margin: 18px auto;
+      padding: 0 14px 48px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(35, 34, 29, 0.06);
+    }
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", serif;
+      margin: 0 0 8px;
+      color: var(--olive-dark);
+      line-height: 1.25;
+    }
+    h2 { font-size: 24px; }
+    h3 { font-size: 20px; }
+    .ar {
+      font-family: "Amiri", serif;
+      font-size: 26px;
+      direction: rtl;
+      text-align: right;
+      color: var(--ink);
+      margin: 8px 0;
+      line-height: 1.8;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      background: var(--olive);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      min-height: 44px;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.82; }
+    .btn.secondary { background: var(--accent); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px; /* prevents iOS zoom on focus */
+      margin-bottom: 10px;
+    }
+    .radio-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .radio-opt input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--olive);
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #e6dfd0;
+      color: var(--olive-dark);
+      white-space: nowrap;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .locked { opacity: 0.68; border-style: dashed; }
+    .hidden { display: none !important; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 320px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; }
+    footer {
+      max-width: 1020px;
+      margin: 0 auto 24px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .seal-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 18px;
+      padding: 6px 10px;
+      opacity: 0.7;
+    }
+    .seal-btn:hover { opacity: 1; color: var(--olive-dark); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      background: var(--olive-dark);
+      color: #f6f1e6;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      z-index: 200;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Mobile-first bottom navigation */
+    @media (max-width: 680px) {
+      body { padding-bottom: 76px; }
+      header { padding: 12px 14px; }
+      .brand { font-size: 21px; }
+      nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--olive-dark);
+        border-top: 2px solid var(--border);
+        padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: space-around;
+        gap: 4px;
+        z-index: 100;
+      }
+      nav button {
+        flex: 1 0 auto;
+        padding: 9px 8px;
+        font-size: 12px;
+        border: none;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+      nav button.active {
+        background: var(--olive);
+        font-weight: 600;
+      }
+      main { margin: 12px auto; padding: 0 12px 24px; }
+      .card { padding: 15px; border-radius: 10px; }
+      .btn { width: 100%; }
+      .card-head { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Arabiyya <span>العربية</span></div>
+    <div id="userBar" class="user-pill hidden">
+      <span id="userBarName"></span>
+      <button type="button" id="logoutBtn">Chiqish</button>
+    </div>
+    <nav id="nav">
+      <button type="button" data-tab="lessons" class="active">Darslar</button>
+      <button type="button" data-tab="books">Kitoblar</button>
+      <button type="button" data-tab="exams">Imtihon</button>
+      <button type="button" data-tab="cefr">CEFR</button>
+      <button type="button" data-tab="cabinet">Kabinet</button>
+      <button type="button" id="adminTabBtn" data-tab="admin" class="hidden">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card" id="loginCard">
+      <h2>O‘quvchi kirishi</h2>
+      <p>Natijalaringizni saqlash va ko‘rish uchun ismingizni kiriting.</p>
+      <form id="loginForm" class="grid">
+        <input id="studentNameInput" type="text" placeholder="Masalan: Madina Karimova" autocomplete="name" />
+        <button type="submit" class="btn" id="loginBtn">Kirish</button>
+      </form>
+    </section>
+
+    <section id="tab-lessons" class="tab"></section>
+    <section id="tab-books" class="tab hidden"></section>
+    <section id="tab-exams" class="tab hidden"></section>
+    <section id="tab-cefr" class="tab hidden"></section>
+    <section id="tab-cabinet" class="tab hidden"></section>
+    <section id="tab-admin" class="tab hidden"></section>
+  </main>
+
+  <footer>
+    <span>Vintage + Retro • Arab tili o‘quv portali</span>
+    <button type="button" class="seal-btn" id="adminSealBtn" title="Kutubxona muhri">⚿</button>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ADMIN_CODE = "1808";
+    const STORAGE_KEY = "arabiyya_state_v1";
+
+    const defaultState = {
+      student: "",
+      isAdmin: false,
+      scores: {},
+      lessons: [
+        { id: 1, title: "1-dars: Arab alifbosi va harakatlar", ar: "الْحُرُوفُ وَالْحَرَكَاتُ", note: "Konspekt: Qisqa va cho‘ziq unlilar jadvali.", audioUrl: "", videoUrl: "", q: "Fatha qanday belgilanadi?", opts: ["Ustida chiziq", "Ostida chiziq", "Vav shakli"], ans: 0 },
+        { id: 2, title: "2-dars: Ism va uning holatlari", ar: "الِاسْمُ وَإِعْرَابُهُ", note: "Konspekt: Raf‘, nasb va jarr.", audioUrl: "", videoUrl: "", q: "Raf‘ belgisi ko‘pincha nima?", opts: ["Damma", "Kasra", "Sukun"], ans: 0 },
+        { id: 3, title: "3-dars: Fe’l zamonlari", ar: "أَزْمِنَةُ الْفِعْلِ", note: "Konspekt: Moziy, muzori‘, amr.", audioUrl: "", videoUrl: "", q: "O‘tgan zamon fe’li qanday ataladi?", opts: ["Muzori‘", "Moziy", "Masdar"], ans: 1 },
+        { id: 4, title: "4-dars: Izofa birikmasi", ar: "الْإِضَافَةُ", note: "Konspekt: Muzof va muzofun ilayh.", audioUrl: "", videoUrl: "", q: "Muzofda tanvin bo‘ladimi?", opts: ["Ha", "Yo‘q", "Faqat ko‘plikda"], ans: 1 },
+        { id: 5, title: "5-dars: Sifat va mavsuf", ar: "النَّعْتُ وَالْمَنْعُوتُ", note: "Konspekt: Moslashuv qoidalari.", audioUrl: "", videoUrl: "", q: "Sifat nimaga moslashadi?", opts: ["Faqat jinsga", "Jins, son, e’rob va ma’rifalikda", "Faqat songa"], ans: 1 },
+        { id: 6, title: "6-dars: Davomiy dars", ar: "الدَّرْسُ السَّادِسُ", note: "5-darslik oraliq imtihondan keyingi dars.", audioUrl: "", videoUrl: "", q: "Arab tilida gap turlari nechta?", opts: ["Ikkita", "Uchta", "Besh"], ans: 0 }
+      ],
+      midterm5: { q: "1–5-darslar yakuni: Arabcha jumla turlari?", opts: ["Ismiy va fe’liy", "Oddiy va qo‘shma", "Fe’liy va harfiy"], ans: 0 },
+      books: [
+        { id: "b1", title: "Qissalar majmuasi — 1-bob", ar: "قِصَصٌ قَصِيرَةٌ", text: "Matn: Safar oldidan tayyorgarlik.", q: "Bob nima haqida?", opts: ["Safar", "Bozor", "Maktab"], ans: 0 }
+      ],
+      mock: { durationSec: 300, q: "Mock savol: 'Kitobxon' so‘zining o‘zagi?", opts: ["k-t-b", "q-r-a", "d-r-s"], ans: 0 },
+      cefrListening: [
+        {
+          id: "l1",
+          title: "Listening 1 — Kundalik suhbat",
+          audioUrl: "",
+          adminScript: "السَّلَامُ عَلَيْكُمْ، أَيْنَ الْمَكْتَبَةُ؟ الْمَكْتَبَةُ قَرِيبَةٌ مِنَ الْجَامِعَةِ.",
+          q: "Suhbatdosh nimani so‘rayapti?",
+          opts: ["Kutubxona qayerda", "Soat necha", "Avtobus raqami"],
+          ans: 0
+        }
+      ],
+      submissions: []
+    };
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : JSON.parse(JSON.stringify(defaultState));
+      } catch {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function isLessonUnlocked(id) {
+      if (id === 1) return true;
+      const prevScore = state.scores["lesson_" + (id - 1)] ?? 0;
+      if (prevScore < 86) return false;
+      if (id === 6) return (state.scores["midterm_5"] ?? 0) >= 86;
+      return true;
+    }
+
+    function renderAll() {
+      const hasStudent = Boolean(state.student && state.student.trim());
+      document.getElementById("loginCard").classList.toggle("hidden", hasStudent);
+      document.getElementById("userBar").classList.toggle("hidden", !hasStudent);
+      document.getElementById("userBarName").textContent = state.student || "";
+      document.getElementById("studentNameInput").value = state.student || "";
+      document.getElementById("adminTabBtn").classList.toggle("hidden", !state.isAdmin);
+      renderLessons();
+      renderBooks();
+      renderExams();
+      renderCefr();
+      renderCabinet();
+      renderAdmin();
+    }
+
+    function renderLessons() {
+      const el = document.getElementById("tab-lessons");
+      el.innerHTML = `<div class="card"><h2>Arab tili darslari</h2><p>Har bir dars testidan kamida 86% natija bilan keyingisi ochiladi. 5-darsdan keyin umumiy imtihon bor.</p></div>` +
+        state.lessons.map(l => {
+          const unlocked = isLessonUnlocked(l.id);
+          const sc = state.scores["lesson_" + l.id];
+          const showMidtermAfter5 = l.id === 5;
+          return `
+            <div class="card ${unlocked ? "" : "locked"}">
+              <div class="card-head">
+                <h3>${l.title}</h3>
+                <span class="badge">${unlocked ? (sc !== undefined ? "Natija: " + sc + "%" : "Ochiq") : "Qulflangan"}</span>
+              </div>
+              <div class="ar">${l.ar}</div>
+              <p>${l.note}</p>
+              ${l.videoUrl ? `<p><a href="${l.videoUrl}" target="_blank">Video dars havolasi</a></p>` : ""}
+              ${l.audioUrl ? `<audio controls src="${l.audioUrl}" style="width:100%;margin-bottom:8px;"></audio>` : ""}
+              ${unlocked ? `
+                <p><strong>Test:</strong> ${l.q}</p>
+                ${l.opts.map((o, i) => `<label class="radio-opt"><input type="radio" name="lq_${l.id}" value="${i}"> <span>${o}</span></label>`).join("")}
+                <button type="button" class="btn" style="margin-top:6px;" onclick="gradeLesson(${l.id})">Testni yakunlash</button>
+              ` : `<p>Oldingi dars yoki imtihondan 86% to‘plang.</p>`}
+            </div>
+            ${showMidtermAfter5 ? renderMidtermCard() : ""}`;
+        }).join("");
+    }
+
+    function renderMidtermCard() {
+      const unlocked = (state.scores["lesson_5"] ?? 0) >= 86;
+      const sc = state.scores["midterm_5"];
+      return `
+        <div class="card ${unlocked ? "" : "locked"}" style="border-color:var(--accent);">
+          <div class="card-head">
+            <h3>Umumiy oraliq imtihon (1–5-darslar)</h3>
+            <span class="badge">${sc !== undefined ? sc + "%" : "Sinov"}</span>
+          </div>
+          ${unlocked ? `
+            <p>${state.midterm5.q}</p>
+            ${state.midterm5.opts.map((o, i) => `<label class="radio-opt"><input type="radio" name="mid5" value="${i}"> <span>${o}</span></label>`).join("")}
+            <button type="button" class="btn secondary" style="margin-top:6px;" onclick="gradeMidterm()">Imtihonni topshirish</button>
+          ` : `<p>5-dars testidan 86% olgach ochiladi.</p>`}
+        </div>`;
+    }
+
+    function gradeLesson(id) {
+      const l = state.lessons.find(x => x.id === id);
+      const picked = document.querySelector(`input[name="lq_${id}"]:checked`);
+      if (!picked) return showToast("Variantni tanlang.");
+      const score = Number(picked.value) === l.ans ? 100 : 40;
+      state.scores["lesson_" + id] = score;
+      saveState();
+      showToast(`Natija: ${score}%`);
+      renderAll();
+    }
+
+    function gradeMidterm() {
+      const picked = document.querySelector(`input[name="mid5"]:checked`);
+      if (!picked) return showToast("Variantni tanlang.");
+      const score = Number(picked.value) === state.midterm5.ans ? 100 : 40;
+      state.scores["midterm_5"] = score;
+      saveState();
+      showToast(`Oraliq imtihon natijasi: ${score}%`);
+      renderAll();
+    }
+
+    function renderBooks() {
+      const el = document.getElementById("tab-books");
+      el.innerHTML = `<div class="card"><h2>Kitoblardan darslar</h2></div>` + state.books.map(b => `
+        <div class="card">
+          <h3>${b.title}</h3>
+          <div class="ar">${b.ar}</div>
+          <p>${b.text}</p>
+          <p><strong>Savol:</strong> ${b.q}</p>
+          ${b.opts.map((o, i) => `<label class="radio-opt"><input type="radio" name="bq_${b.id}" value="${i}"> <span>${o}</span></label>`).join("")}
+          <button type="button" class="btn" style="margin-top:6px;" onclick="gradeBook('${b.id}')">Tekshirish</button>
+        </div>`).join("");
+    }
+
+    function gradeBook(id) {
+      const b = state.books.find(x => x.id === id);
+      const picked = document.querySelector(`input[name="bq_${id}"]:checked`);
+      if (!picked) return showToast("Variantni tanlang.");
+      const score = Number(picked.value) === b.ans ? 100 : 50;
+      state.scores["book_" + id] = score;
+      saveState();
+      showToast(`Kitob testi natijasi: ${score}%`);
+      renderCabinet();
+    }
+
+    function renderExams() {
+      const el = document.getElementById("tab-exams");
+      el.innerHTML = `
+        <div class="card">
+          <h2>Imtihonlar va Mock test</h2>
+          <p><strong>Mock test:</strong> ${state.mock.q}</p>
+          ${state.mock.opts.map((o, i) => `<label class="radio-opt"><input type="radio" name="mockq" value="${i}"> <span>${o}</span></label>`).join("")}
+          <button type="button" class="btn secondary" style="margin-top:6px;" onclick="gradeMock()">Mockni yakunlash</button>
+        </div>`;
+    }
+
+    function gradeMock() {
+      const picked = document.querySelector(`input[name="mockq"]:checked`);
+      if (!picked) return showToast("Variantni tanlang.");
+      const score = Number(picked.value) === state.mock.ans ? 100 : 30;
+      state.scores["mock_main"] = score;
+      saveState();
+      showToast(`Mock natijasi: ${score}%`);
+      renderCabinet();
+    }
+
+    function renderCefr() {
+      const el = document.getElementById("tab-cefr");
+      const listHtml = state.cefrListening.map(item => `
+        <div class="card">
+          <h3>${item.title}</h3>
+          ${item.audioUrl
+            ? `<audio controls src="${item.audioUrl}" style="width:100%;margin-bottom:8px;"></audio>`
+            : `<button type="button" class="btn" onclick="speakArabic('${encodeURIComponent(item.adminScript || "")}')">Audio eshitish (matn ko‘rinmaydi)</button>`}
+          <p style="margin-top:10px;"><strong>Savol:</strong> ${item.q}</p>
+          ${item.opts.map((o, i) => `<label class="radio-opt"><input type="radio" name="lq_cefr_${item.id}" value="${i}"> <span>${o}</span></label>`).join("")}
+          <button type="button" class="btn" style="margin-top:6px;" onclick="gradeCefr('${item.id}')">Javobni yuborish</button>
+        </div>`).join("");
+
+      el.innerHTML = `
+        <div class="card"><h2>CEFR (Arab tili)</h2><p>Listening bo‘limida matn o‘quvchiga ko‘rsatilmaydi — faqat audio.</p></div>
+        ${listHtml}
+        <div class="card">
+          <h3>Writing & Speaking topshirish</h3>
+          <textarea id="cefrWriting" rows="3" placeholder="Writing matni..."></textarea>
+          <input id="cefrSpeakingNote" type="text" placeholder="Speaking javob izohi yoki ovoz havolasi..." />
+          <button type="button" class="btn secondary" onclick="submitCefrTask()">Adminga yuborish</button>
+        </div>`;
+    }
+
+    function speakArabic(encoded) {
+      const text = decodeURIComponent(encoded);
+      if (!("speechSynthesis" in window)) return showToast("Qurilmada ovozli o‘qish qo‘llab-quvvatlanmaydi.");
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-SA";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+
+    function gradeCefr(id) {
+      const item = state.cefrListening.find(x => x.id === id);
+      const picked = document.querySelector(`input[name="lq_cefr_${id}"]:checked`);
+      if (!picked) return showToast("Variantni tanlang.");
+      const score = Number(picked.value) === item.ans ? 100 : 40;
+      state.scores["cefr_" + id] = score;
+      saveState();
+      showToast(`CEFR Listening natijasi: ${score}%`);
+      renderCabinet();
+    }
+
+    function submitCefrTask() {
+      const w = document.getElementById("cefrWriting").value.trim();
+      const s = document.getElementById("cefrSpeakingNote").value.trim();
+      if (!w && !s) return showToast("Matn yoki izoh kiriting.");
+      state.submissions.push({
+        student: state.student || "Noma'lum o‘quvchi",
+        writing: w,
+        speaking: s,
+        time: new Date().toLocaleString()
+      });
+      saveState();
+      showToast("Adminga yuborildi.");
+      document.getElementById("cefrWriting").value = "";
+      document.getElementById("cefrSpeakingNote").value = "";
+      renderAdmin();
+    }
+
+    function renderCabinet() {
+      const el = document.getElementById("tab-cabinet");
+      const rows = Object.entries(state.scores).map(([k, v]) => `<tr><td>${k}</td><td>${v}%</td></tr>`).join("");
+      el.innerHTML = `
+        <div class="card">
+          <h2>O‘quvchi kabineti</h2>
+          <p><strong>Ism:</strong> ${state.student || "Kiritilmagan"}</p>
+          <div class="table-wrap">
+            <table><thead><tr><th>Bo‘lim</th><th>Natija</th></tr></thead><tbody>${rows || "<tr><td colspan='2'>Hali natija yo‘q</td></tr>"}</tbody></table>
+          </div>
+        </div>`;
+    }
+
+    function renderAdmin() {
+      const el = document.getElementById("tab-admin");
+      if (!state.isAdmin) { el.innerHTML = ""; return; }
+      const subRows = state.submissions.map(s => `<tr><td>${s.student}</td><td>${s.writing}</td><td>${s.speaking}</td><td>${s.time}</td></tr>`).join("");
+      el.innerHTML = `
+        <div class="card">
+          <h2>Admin paneli (faqat siz uchun)</h2>
+          <h3>Yangi CEFR Listening qo‘shish</h3>
+          <input id="admTitle" type="text" placeholder="Sarlavha" />
+          <input id="admAudio" type="text" placeholder="MP3 havola (ixtiyoriy)" />
+          <textarea id="admScript" rows="2" placeholder="Yashirin matn (faqat adminda ko‘rinadi)"></textarea>
+          <input id="admQ" type="text" placeholder="Savol" />
+          <input id="admOpts" type="text" placeholder="Variantlar (vergul bilan: A, B, C)" />
+          <input id="admAns" type="number" placeholder="To‘g‘ri variant indeksi (0, 1, 2)" value="0" />
+          <button type="button" class="btn" onclick="addCefrListening()">Saqlash</button>
+        </div>
+        <div class="card">
+          <h3>Writing & Speaking javoblari</h3>
+          <div class="table-wrap">
+            <table><thead><tr><th>O‘quvchi</th><th>Writing</th><th>Speaking</th><th>Vaqt</th></tr></thead><tbody>${subRows || "<tr><td colspan='4'>Hali javob yo‘q</td></tr>"}</tbody></table>
+          </div>
+        </div>`;
+    }
+
+    function addCefrListening() {
+      const title = document.getElementById("admTitle").value.trim();
+      const audioUrl = document.getElementById("admAudio").value.trim();
+      const adminScript = document.getElementById("admScript").value.trim();
+      const q = document.getElementById("admQ").value.trim();
+      const opts = document.getElementById("admOpts").value.split(",").map(s => s.trim()).filter(Boolean);
+      const ans = Number(document.getElementById("admAns").value) || 0;
+      if (!title || !q || opts.length < 2) return showToast("Sarlavha, savol va kamida 2 variant kiriting.");
+      state.cefrListening.push({ id: "l_" + Date.now(), title, audioUrl, adminScript, q, opts, ans });
+      saveState();
+      showToast("CEFR Listening qo‘shildi.");
+      renderAll();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("studentNameInput").value.trim();
+      if (!name) return showToast("Ismingizni kiriting.");
+      state.student = name;
+      saveState();
+      renderAll();
+      switchTab("lessons");
+      showToast(`Xush kelibsiz, ${name}!`);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      state.student = "";
+      saveState();
+      renderAll();
+      showToast("Profildan chiqildi.");
+    });
+
+    document.getElementById("adminSealBtn").addEventListener("click", () => {
+      const code = prompt("Maxfiy kod:");
+      if (code === ADMIN_CODE) {
+        state.isAdmin = true;
+        saveState();
+        renderAll();
+        switchTab("admin");
+        showToast("Admin paneli ochildi.");
+      } else if (code !== null) {
+        showToast("Kod noto‘g‘ri.");
+      }
+    });
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + tab));
+      document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
